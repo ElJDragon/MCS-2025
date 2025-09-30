@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FISEI – Horarios</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- (Opcional) Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    /* Ajustes mínimos opcionales */
+    .navbar-brand { letter-spacing: .5px; }
+    .table thead th { white-space: nowrap; }
+    .badge-turno { font-weight: 600; }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">FISEI</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="nosotros.html">Nosotros</a>
+          </li>
+          <li class="nav-item">
+            <!-- Marcamos Horarios como activo en esta página -->
+            <a class="nav-link active" aria-current="page" href="horarios.html">Horarios</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO / ENCABEZADO -->
+  <header class="py-5 bg-light border-bottom">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <h1 class="display-5 fw-semibold mb-2">Horarios académicos</h1>
+          <p class="lead mb-0">
+            Consulta los horarios por carrera, paralelo y turno. Usa los filtros para encontrar tu grupo rápidamente.
+          </p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <a class="btn btn-primary btn-lg" href="#tabla-horarios">
+            <i class="bi bi-calendar-week"></i> Ver tabla
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FILTROS -->
+  <section class="py-4">
+    <div class="container">
+      <form class="row gy-3 gx-3 align-items-end">
+        <div class="col-sm-6 col-lg-3">
+          <label class="form-label">Carrera</label>
+          <select id="filtroCarrera" class="form-select">
+            <option value="" selected>Todos</option>
+            <option>Software</option>
+            <option>Electrónica</option>
+            <option>Industrial</option>
+          </select>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <label class="form-label">Semestre</label>
+          <select id="filtroSemestre" class="form-select">
+            <option value="" selected>Todos</option>
+            <option>1ro</option>
+            <option>2do</option>
+            <option>3ro</option>
+            <option>4to</option>
+            <option>5to</option>
+          </select>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <label class="form-label">Paralelo</label>
+          <select id="filtroParalelo" class="form-select">
+            <option value="" selected>Todos</option>
+            <option>A</option>
+            <option>B</option>
+            <option>C</option>
+          </select>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <label class="form-label">Turno</label>
+          <select id="filtroTurno" class="form-select">
+            <option value="" selected>Todos</option>
+            <option>Matutino</option>
+            <option>Vespertino</option>
+            <option>Nocturno</option>
+          </select>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- TABLA DE HORARIOS -->
+  <section id="tabla-horarios" class="py-2 pb-5">
+    <div class="container">
+      <div class="card shadow-sm">
+        <div class="card-header bg-white">
+          <h2 class="h4 mb-0">Listado de horarios</h2>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Carrera</th>
+                <th>Semestre</th>
+                <th>Paralelo</th>
+                <th>Asignatura</th>
+                <th>Docente</th>
+                <th>Días</th>
+                <th>Horario</th>
+                <th>Turno</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyHorarios">
+              <!-- Ejemplos (reemplaza por tus datos reales) -->
+              <tr data-carrera="Software" data-semestre="4to" data-paralelo="A" data-turno="Matutino">
+                <td>Software</td>
+                <td>4to</td>
+                <td>A</td>
+                <td>POO</td>
+                <td>Ing. Pérez</td>
+                <td>Lun, Mié, Vie</td>
+                <td>08:00 – 10:00</td>
+                <td><span class="badge text-bg-success badge-turno">Matutino</span></td>
+              </tr>
+              <tr data-carrera="Software" data-semestre="4to" data-paralelo="B" data-turno="Vespertino">
+                <td>Software</td>
+                <td>4to</td>
+                <td>B</td>
+                <td>BD II</td>
+                <td>MSc. Cárdenas</td>
+                <td>Mar, Jue</td>
+                <td>14:00 – 17:00</td>
+                <td><span class="badge text-bg-warning badge-turno">Vespertino</span></td>
+              </tr>
+              <tr data-carrera="Industrial" data-semestre="2do" data-paralelo="C" data-turno="Nocturno">
+                <td>Industrial</td>
+                <td>2do</td>
+                <td>C</td>
+                <td>Estadística</td>
+                <td>Ing. López</td>
+                <td>Lun a Jue</td>
+                <td>18:30 – 20:00</td>
+                <td><span class="badge text-bg-secondary badge-turno">Nocturno</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer d-flex gap-2 flex-wrap">
+          <button id="btnLimpiar" class="btn btn-outline-secondary btn-sm">
+            Limpiar filtros
+          </button>
+          <a class="btn btn-outline-primary btn-sm" href="#top">
+            Subir
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-4 bg-dark text-white-50">
+    <div class="container small text-center">
+      © <span id="year"></span> FISEI — Universidad Técnica de Ambato
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Script pequeño para filtros y año -->
+  <script>
+    // Año dinámico
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Filtros básicos en la tabla (sin librerías)
+    const filtros = {
+      carrera: document.getElementById('filtroCarrera'),
+      semestre: document.getElementById('filtroSemestre'),
+      paralelo: document.getElementById('filtroParalelo'),
+      turno: document.getElementById('filtroTurno'),
+    };
+    const filas = [...document.querySelectorAll('#tbodyHorarios tr')];
+
+    function aplicarFiltros() {
+      filas.forEach(tr => {
+        const okCarrera  = !filtros.carrera.value  || tr.dataset.carrera  === filtros.carrera.value;
+        const okSemestre = !filtros.semestre.value || tr.dataset.semestre === filtros.semestre.value;
+        const okParalelo = !filtros.paralelo.value || tr.dataset.paralelo === filtros.paralelo.value;
+        const okTurno    = !filtros.turno.value    || tr.dataset.turno    === filtros.turno.value;
+        tr.style.display = (okCarrera && okSemestre && okParalelo && okTurno) ? '' : 'none';
+      });
+    }
+
+    Object.values(filtros).forEach(sel => sel.addEventListener('change', aplicarFiltros));
+    document.getElementById('btnLimpiar').addEventListener('click', () => {
+      Object.values(filtros).forEach(sel => sel.value = '');
+      aplicarFiltros();
+    });
+  </script>
+</body>
+</html>
