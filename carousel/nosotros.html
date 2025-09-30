@@ -1,18 +1,350 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Nosotros - MCs-2025</title>
+    <!-- Bootstrap CSS -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Estilos personalizados -->
+    <style>
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background-color: #f4f7fa;
+            color: #222;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', Arial, sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .hero-section {
+            background: linear-gradient(120deg, #0d6efd 60%, #6610f2 100%), url('https://via.placeholder.com/1920x600') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 100px 0;
+            animation: fadeInDown 1s;
+            box-shadow: 0 8px 32px rgba(13, 110, 253, 0.08);
+        }
+        .hero-section h1 {
+            font-size: 3.5rem;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+        .hero-section p {
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-top: 20px;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.10);
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        .uta-section {
+            background: linear-gradient(135deg, #e3f0ff 0%, #f8f9fa 100%);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(13, 110, 253, 0.08);
+            margin-bottom: 40px;
+            padding: 40px 0;
+            animation: fadeInUp 1s;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        .uta-title {
+            color: #0d6efd;
+            font-weight: 700;
+            letter-spacing: 1px;
+            font-size: 2.2rem;
+        }
+        .uta-section p {
+            font-size: 1.1rem;
+            color: #444;
+        }
+        .uta-logo {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            max-width: 270px;
+        }
+        .card, .value-card, .team-member {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+            transition: transform 0.3s, box-shadow 0.3s;
+            background: #fff;
+        }
+        .card:hover, .value-card:hover, .team-member:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 8px 32px rgba(13, 110, 253, 0.15);
+        }
+        .card-title, .value-card h4 {
+            color: #0d6efd;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        .value-icon {
+            font-size: 3rem;
+            color: #0d6efd;
+            margin-bottom: 15px;
+            transition: color 0.3s;
+            filter: drop-shadow(0 2px 8px #e3f0ff);
+        }
+        .value-card:hover .value-icon {
+            color: #6610f2;
+        }
+        .team-member img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 4px solid #0d6efd;
+            transition: border-color 0.3s;
+            box-shadow: 0 2px 8px rgba(13, 110, 253, 0.10);
+        }
+        .team-member:hover img {
+            border-color: #6610f2;
+        }
+        .team-member h4 {
+            font-size: 1.3rem;
+            color: #6610f2;
+            margin-bottom: 8px;
+        }
+        .team-member p.text-muted {
+            font-size: 1rem;
+            color: #6c757d;
+            margin-bottom: 10px;
+        }
+        .footer {
+            font-family: 'Poppins', Arial, sans-serif;
+            background: linear-gradient(90deg, #0d6efd 60%, #6610f2 100%);
+            color: #fff;
+            box-shadow: 0 -4px 16px rgba(13, 110, 253, 0.08);
+        }
+        .footer a {
+            color: #fff;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+            color: #e3f0ff !important;
+        }
+        .uta-section .row,
+        .values-section .row,
+        .py-5 .container > .row,
+        .team-member,
+        .card,
+        .value-card {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        .uta-logo {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .team-member {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .value-card {
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .card {
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
 </head>
 <body>
-    <h1>Estas en nosotros</h1>
-    <p>Joshua Guevara</p>
-    <br>
-    <p>vision</p>
-    <br>
-    <p>mision
-    </p>
-    
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <img src="assets/brand/bootstrap-logo-white.svg" alt="MCs-2025" height="30">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-center">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold">Sobre Nosotros</h1>
+            <p class="lead">Conoce más sobre nuestra empresa, misión, visión y el equipo que hace posible nuestro éxito.</p>
+        </div>
+    </section>
+
+    <!-- Historia Section -->
+    <section class="py-5">
+        <div class="container text-center">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-md-6">
+                    <h2 class="mb-4">Nuestra Historia</h2>
+                    <p>MCs-2025 fue fundada con la visión de ofrecer soluciones innovadoras y de calidad a nuestros clientes. Desde nuestros inicios, nos hemos enfocado en entender las necesidades del mercado y desarrollar productos que superen las expectativas.</p>
+                    <p>A lo largo de los años, hemos crecido y evolucionado, pero nuestra pasión por la excelencia y el compromiso con nuestros clientes sigue siendo el pilar fundamental de nuestra empresa.</p>
+                </div>
+                <div class="col-md-6">
+                    <img src="https://via.placeholder.com/500x300" alt="Nuestra historia" class="img-fluid rounded mx-auto d-block">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Universidad Técnica de Ambato -->
+    <section class="uta-section text-center">
+        <div class="container text-center">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-md-5 d-flex justify-content-center">
+                    <div class="uta-logo">
+                        <img src="https://www.uta.edu.ec/v4.0/images/uta-logo.png" alt="Universidad Técnica de Ambato" class="img-fluid" style="max-width: 200px;">
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <h2 class="uta-title mb-4">Universidad Técnica de Ambato</h2>
+                    <p>La Universidad Técnica de Ambato (UTA) es una institución educativa de prestigio en Ecuador, reconocida por su excelencia académica y su compromiso con el desarrollo científico y social de la región.</p>
+                    <p>MCs-2025 mantiene una estrecha relación con la UTA, colaborando en proyectos de investigación, innovación y formación profesional. Muchos de nuestros colaboradores y fundadores son egresados de esta universidad, lo que fortalece nuestros valores y visión de futuro.</p>
+                    <p>La UTA impulsa el crecimiento de sus estudiantes y graduados, fomentando el emprendimiento, la ética profesional y el aporte al desarrollo sostenible de la sociedad.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Misión y Visión -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="value-icon">
+                                <i class="bi bi-bullseye"></i>
+                            </div>
+                            <h3 class="card-title">Misión</h3>
+                            <p class="card-text">Proporcionar soluciones innovadoras y de alta calidad que satisfagan las necesidades de nuestros clientes, contribuyendo al desarrollo sostenible y generando valor para todos nuestros grupos de interés.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="value-icon">
+                                <i class="bi bi-eye"></i>
+                            </div>
+                            <h3 class="card-title">Visión</h3>
+                            <p class="card-text">Ser reconocidos como líderes en nuestro sector, destacando por nuestra innovación, calidad y compromiso con la satisfacción del cliente, manteniendo siempre los más altos estándares éticos y profesionales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Valores -->
+    <section class="values-section">
+        <div class="container">
+            <h2 class="text-center mb-5">Nuestros Valores</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="bi bi-heart"></i>
+                        </div>
+                        <h4>Compromiso</h4>
+                        <p>Nos dedicamos plenamente a cumplir con nuestras promesas y a superar las expectativas de nuestros clientes.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="bi bi-lightbulb"></i>
+                        </div>
+                        <h4>Innovación</h4>
+                        <p>Buscamos constantemente nuevas formas de mejorar y adaptarnos a las cambiantes necesidades del mercado.</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="value-card">
+                        <div class="value-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <h4>Trabajo en equipo</h4>
+                        <p>Valoramos la colaboración y creemos que el trabajo conjunto es fundamental para alcanzar el éxito.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipo -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Nuestro Equipo</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="team-member">
+                        <img src="https://via.placeholder.com/200" alt="Miembro del equipo">
+                        <h4>Juan Pérez</h4>
+                        <p class="text-muted">Director General</p>
+                        <p>Con más de 15 años de experiencia en el sector, Juan lidera nuestro equipo con visión y dedicación.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="team-member">
+                        <img src="https://via.placeholder.com/200" alt="Miembro del equipo">
+                        <h4>María García</h4>
+                        <p class="text-muted">Gerente de Operaciones</p>
+                        <p>María asegura que todas nuestras operaciones se ejecuten con la máxima eficiencia y calidad.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="team-member">
+                        <img src="https://via.placeholder.com/200" alt="Miembro del equipo">
+                        <h4>Carlos López</h4>
+                        <p class="text-muted">Jefe de Desarrollo</p>
+                        <p>Carlos dirige nuestro equipo de desarrollo, creando soluciones innovadoras para nuestros clientes.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2025 MCs-2025. Todos los derechos reservados.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white me-3">Política de Privacidad</a>
+                    <a href="#" class="text-white">Términos de Servicio</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
