@@ -16,9 +16,50 @@
     />
     <script src="../assets/js/color-modes.js"></script>
     <link href="../assets/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <meta name="theme-color" content="#712cf9" />
+    <meta name="theme-color" content="#800000" />
     <link href="carousel.css" rel="stylesheet" />
     <style>
+      body {
+        background-color: white;
+        color: #000000;
+      }
+      p, h1, h2, h3, h4, h5, h6 {
+        color: #000000;
+      }
+      .lead {
+        color: #000000;
+      }
+      .navbar-dark .navbar-nav .nav-link {
+        color: rgba(255, 255, 255, 0.9);
+      }
+      .btn-primary {
+        background-color: #800000;
+        border-color: #800000;
+        color: white;
+      }
+      .btn-primary:hover {
+        background-color: #660000;
+        border-color: #660000;
+        color: white;
+      }
+      .text-body-secondary {
+        color: #800000 !important;
+      }
+      /* Responsive text sizes */
+      @media (max-width: 768px) {
+        h1 {
+          font-size: 2rem;
+        }
+        h2 {
+          font-size: 1.75rem;
+        }
+        .lead {
+          font-size: 1.1rem;
+        }
+        .navbar-brand {
+          font-size: 1.25rem;
+        }
+      }
       .bd-placeholder-img {
         font-size: 1.125rem;
         text-anchor: middle;
@@ -67,19 +108,19 @@
         -webkit-overflow-scrolling: touch;
       }
       .btn-bd-primary {
-        --bd-violet-bg: #712cf9;
-        --bd-violet-rgb: 112.520718, 44.062154, 249.437846;
+        --bd-wine-bg: #800000;
+        --bd-wine-rgb: 128, 0, 0;
         --bs-btn-font-weight: 600;
         --bs-btn-color: var(--bs-white);
-        --bs-btn-bg: var(--bd-violet-bg);
-        --bs-btn-border-color: var(--bd-violet-bg);
+        --bs-btn-bg: var(--bd-wine-bg);
+        --bs-btn-border-color: var(--bd-wine-bg);
         --bs-btn-hover-color: var(--bs-white);
-        --bs-btn-hover-bg: #6528e0;
-        --bs-btn-hover-border-color: #6528e0;
-        --bs-btn-focus-shadow-rgb: var(--bd-violet-rgb);
+        --bs-btn-hover-bg: #660000;
+        --bs-btn-hover-border-color: #660000;
+        --bs-btn-focus-shadow-rgb: var(--bd-wine-rgb);
         --bs-btn-active-color: var(--bs-btn-hover-color);
-        --bs-btn-active-bg: #5a23c8;
-        --bs-btn-active-border-color: #5a23c8;
+        --bs-btn-active-bg: #4d0000;
+        --bs-btn-active-border-color: #4d0000;
       }
       .bd-mode-toggle {
         z-index: 1500;
@@ -190,7 +231,7 @@
       </ul>
     </div>
     <header data-bs-theme="dark">
-      <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+      <nav class="navbar navbar-expand-md navbar-dark fixed-top" style="background-color: #800000;">
         <div class="container-fluid">
           <a class="navbar-brand" href="#">Fisei</a>
           <button
@@ -206,14 +247,30 @@
           </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav me-auto mb-2 mb-md-0">
-              <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="#">Inicio</a>
-              </li>
-              <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
-              </li>
-              <li class="nav-item"><a class="nav-link" href="#">Horarios</a></li>
-              
-            </ul>
+  <li class="nav-item">
+    <a class="nav-link active" aria-current="page" href="#">Inicio</a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link active" aria-current="page" href="#">Nosotros</a>
+  </li>
+
+  <!-- Aquí cambiamos "Nosotros" por un menú desplegable -->
+  <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="nosotros.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+      Carreras
+    </a>
+    <ul class="dropdown-menu">
+      <li><a class="dropdown-item" href="https://fisei.uta.edu.ec/v4.0/index.php/carreras-y-programas/ingenieria-industrial">Ingeniería Industrial</a></li>
+      <li><a class="dropdown-item" href="https://fisei.uta.edu.ec/v4.0/index.php/carreras-y-programas/software">Ingeniería en Software</a></li>
+      <li><a class="dropdown-item" href="https://fisei.uta.edu.ec/v4.0/index.php/informacion-tecnologias-de-la-informacion">Robótica</a></li>
+    </ul>
+  </li>
+
+  <li class="nav-item">
+    <a class="nav-link" href="#">Horarios</a>
+  </li>
+</ul>
+
             <form class="d-flex" role="search">
               <input
                 class="form-control me-2"
@@ -221,7 +278,7 @@
                 placeholder="Search"
                 aria-label="Search"
               />
-              <button class="btn btn-outline-success" type="submit">
+              <button class="btn btn-outline-light" type="submit">
                 Buscar
               </button>
             </form>
@@ -270,7 +327,7 @@
               ></rect>
             </svg>
             <div class="container">
-              <div class="carousel-caption text-start">
+              <div class="carousel-caption text-start" style="color: #000000; background-color: rgba(255, 255, 255, 0.8); border-radius: 10px; padding: 20px;">
                 <h1>Carrera de Software</h1>
                 <p class="opacity-75">
 El perfil de egreso del Ingeniero de Software resalta su capacidad para diseñar, desarrollar y gestionar soluciones informáticas innovadoras, aplicando habilidades técnicas y metodológicas que garantizan su adaptación a las exigencias del entorno profesional y tecnológico. ..                </p>
@@ -300,7 +357,7 @@ El perfil de egreso del Ingeniero en Tecnologías de la Información destaca las
               ></rect>
             </svg>
             <div class="container">
-              <div class="carousel-caption">
+              <div class="carousel-caption" style="color: #000000; background-color: rgba(255, 255, 255, 0.8); border-radius: 10px; padding: 20px;">
 
                 <h1>Carrera de robotica</h1>
                 <p>
@@ -328,7 +385,7 @@ El perfil de egreso del Ingeniero en Tecnologías de la Información destaca las
               ></rect>
             </svg>
             <div class="container">
-              <div class="carousel-caption text-end">
+              <div class="carousel-caption text-end" style="color: #000000; background-color: rgba(255, 255, 255, 0.8); border-radius: 10px; padding: 20px;">
                 <h1>Ingenieria industrial</h1>
                 <p>
 El perfil de egreso del Ingeniero Industrial refleja su capacidad para optimizar procesos, gestionar recursos y liderar sistemas productivos, aplicando conocimientos técnicos, analíticos y estratégicos que responden a las necesidades de la industria moderna.
@@ -371,250 +428,146 @@ El perfil de egreso del Ingeniero Industrial refleja su capacidad para optimizar
         <div class="row">
           
           <!-- /.col-lg-4 -->
-          <div class="col-lg-4">
-            <svg
-              aria-label="Placeholder"
-              class="bd-placeholder-img rounded-circle"
-              height="140"
-              preserveAspectRatio="xMidYMid slice"
-              role="img"
-              width="140"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <title>Placeholder</title>
-              <rect
-                width="100%"
-                height="100%"
-                fill="var(--bs-secondary-color)"
-              ></rect>
-            </svg>
-            <h2 class="fw-normal">Administracion de Redes</h2>
-            <p>
-              Departamentoq ue desempeña un paple crudial en el sopoerte tecnico
-            </p>
-            <p>
-              <a class="btn btn-secondary" href="https://fisei.uta.edu.ec/v4.0/images/3.png">View details &raquo;</a>
-            </p>
-          </div>
-          <!-- /.col-lg-4 -->
-          <div class="col-lg-4">
-            <svg
-              aria-label="Placeholder"
-              class="bd-placeholder-img rounded-circle"
-              height="140"
-              preserveAspectRatio="xMidYMid slice"
-              role="img"
-              width="140"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <title>Placeholder</title>
-              <rect
-                width="100%"
-                height="100%"
-                fill="var(--bs-secondary-color)"
-              ></rect>
-            </svg>
-            <h2 class="fw-normal">CTT y talleres tecnologicos</h2>
-            <p>
-              Centro d etranseferencia y desarrollo de talleres y tecnologías  y los talleres tecnologicos
-            </p>
-            <p>
-              <a class="btn btn-secondary" href="https://ctt-talleresfisei.uta.edu.ec/">View details &raquo;</a>
-            </p>
-          </div>
-          <!-- /.col-lg-4 -->
-           <div class="col-lg-4">
-            <svg
-              aria-label="Placeholder"
-              class="bd-placeholder-img rounded-circle"
-              height="140"
-              preserveAspectRatio="xMidYMid slice"
-              role="img"
-              width="140"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <title>Placeholder</title>
-              <rect
-                width="100%"
-                height="100%"
-                fill="var(--bs-secondary-color)"
-              ></rect>
-            </svg>
-            <h2 class="fw-normal">Convocatoria</h2>
-            <p>
-              Convocatoria ayudntes de einvestigacion julio 2025
-            </p>
-            <p>
-              <a class="btn btn-secondary" href="https://fisei.uta.edu.ec/v4.0/index.php/11-noticias-sala-de-prensa/281-convocatoria-ayudantes-de-catedra-5">View details &raquo;</a>
-            </p>
-          </div>
-          <!-- /.col-lg-4 -->
-           <div class="col-lg-4">
-            <svg
-              aria-label="Placeholder"
-              class="bd-placeholder-img rounded-circle"
-              height="140"
-              preserveAspectRatio="xMidYMid slice"
-              role="img"
-              width="140"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <title>Placeholder</title>
-              <rect
-                width="100%"
-                height="100%"
-                fill="var(--bs-secondary-color)"
-              ></rect>
-            </svg>
-            <h2 class="fw-normal">biblioteca</h2>
-            <p>
-              Biblioteca equipada con llos mejores libros y eqipos tecnologicos
-            </p>
-            <p>
-              <a class="btn btn-secondary" href="https://fisei.uta.edu.ec/v4.0/index.php/servicios">View details &raquo;</a>
-            </p>
-          </div>
-        </div>
-        
-        <!-- /.row -->
-        <!-- START THE FEATURETTES -->
-        <hr class="featurette-divider" />
-        <div class="row featurette">
-          <div class="col-md-7">
-            <h2 class="featurette-heading fw-normal lh-1">
-              First featurette heading.
-              <span class="text-body-secondary">It’ll blow your mind.</span>
-            </h2>
-            <p class="lead">
-              Some great placeholder content for the first featurette here.
-              Imagine some exciting prose here.
-            </p>
-          </div>
-          <div class="col-md-5">
-            <svg
-              aria-label="Placeholder: 500x500"
-              class="bd-placeholder-img bd-placeholder-img-lg featurette-image img-fluid mx-auto"
-              height="500"
-              preserveAspectRatio="xMidYMid slice"
-              role="img"
-              width="500"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <title>Placeholder</title>
-              <rect
-                width="100%"
-                height="100%"
-                fill="var(--bs-secondary-bg)"
-              ></rect>
-              <text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em">
-                500x500
-              </text>
-            </svg>
-          </div>
-        </div>
-        <hr class="featurette-divider" />
-        <div class="row featurette">
-          <div class="col-md-7 order-md-2">
-            <h2 class="featurette-heading fw-normal lh-1">
-              Oh yeah, it’s that good.
-              <span class="text-body-secondary">See for yourself.</span>
-            </h2>
-            <p class="lead">
-              Another featurette? Of course. More placeholder content here to
-              give you an idea of how this layout would work with some actual
-              real-world content in place.
-            </p>
-          </div>
-          <div class="col-md-5 order-md-1">
-            <svg
-              aria-label="Placeholder: 500x500"
-              class="bd-placeholder-img bd-placeholder-img-lg featurette-image img-fluid mx-auto"
-              height="500"
-              preserveAspectRatio="xMidYMid slice"
-              role="img"
-              width="500"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <title>Placeholder</title>
-              <rect
-                width="100%"
-                height="100%"
-                fill="var(--bs-secondary-bg)"
-              ></rect>
-              <text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em">
-                500x500
-              </text>
-            </svg>
-          </div>
-        </div>
-        <hr class="featurette-divider" />
-        <div class="row featurette">
-          <div class="col-md-7">
-            <h2 class="featurette-heading fw-normal lh-1">
-              And lastly, this one.
-              <span class="text-body-secondary">Checkmate.</span>
-            </h2>
-            <p class="lead">
-              And yes, this is the last block of representative placeholder
-              content. Again, not really intended to be actually read, simply
-              here to give you a better view of what this would look like with
-              some actual content. Your content.
-            </p>
-          </div>
-          <div class="col-md-5">
-            <svg
-              aria-label="Placeholder: 500x500"
-              class="bd-placeholder-img bd-placeholder-img-lg featurette-image img-fluid mx-auto"
-              height="500"
-              preserveAspectRatio="xMidYMid slice"
-              role="img"
-              width="500"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-            
-              <title>Placeholder</title>
-              <rect
-                width="100%"
-                height="100%"
-                fill="var(--bs-secondary-bg)"
-              ></rect>
-              <text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em">
-                500x500
-              </text>
-            </svg>
-          </div>
-           <hr class="featurette-divider" />
-        <div class="row featurette">
-          <div class="col-md-7">
-            <h2 class="featurette-heading fw-normal lh-1">
-              First featurette heading.
-              <span class="text-body-secondary">It’ll blow your mind.</span>
-            </h2>
-            <p class="lead">
-              Some great placeholder content for the first featurette here.
-              Imagine some exciting prose here.
-            </p>
-          </div>
-          <div class="col-md-5">
-            <svg
-              aria-label="Placeholder: 500x500"
-              class="Noticia"
-              height="500"
-              preserveAspectRatio="xMidYMid slice"
-              role="img"
-              width="500"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <title>Noticia</title>
-              <rect
-                width="100%"
-                height="100%"
-                fill="var(--bs-secondary-bg)"
-              ></rect>
-              <text x="50%" y="50%" fill="var(--bs-secondary-color)" dy=".3em">
-                500x500
-              </text>
-            </svg>
+          <div class="row text-center">
+  <!-- ADMINISTRACION DE REDES -->
+  <div class="col-lg-4 mb-4">
+    <img
+      src="../assets/IMG-JOSUE/networking_78934.png"
+      class="rounded-circle img-fluid mx-auto d-block shadow"
+      style="max-width: 200px;"
+      alt="Administración de Redes"
+    />
+    <h2 class="fw-normal mt-3">Administración de Redes</h2>
+    <p>
+      Departamento que desempeña un papel crucial en el soporte técnico.
+    </p>
+    <p>
+      <a class="btn btn-secondary" href="https://fisei.uta.edu.ec/v4.0/images/3.png">
+        View details &raquo;
+      </a>
+    </p>
+  </div>
+  <!-- /.col-lg-4 -->
+
+  <!-- CTT Y TALLERES TECNOLÓGICOS -->
+  <div class="col-lg-4 mb-4">
+    <img
+      src="../assets/IMG-JOSUE/education_books_library_icon_149685.png"
+      class="rounded-circle img-fluid mx-auto d-block shadow"
+      style="max-width: 200px;"
+      alt="CTT y Talleres Tecnológicos"
+    />
+    <h2 class="fw-normal mt-3">CTT y Talleres Tecnológicos</h2>
+    <p>
+      Centro de transferencia y desarrollo de talleres y tecnologías.
+    </p>
+    <p>
+      <a class="btn btn-secondary" href="https://ctt-talleresfisei.uta.edu.ec/">
+        View details &raquo;
+      </a>
+    </p>
+  </div>
+  <!-- /.col-lg-4 -->
+
+  <!-- BIBLIOTECA -->
+  <div class="col-lg-4 mb-4">
+    <img
+      src="../assets/IMG-JOSUE/1562685-code-computer-creative-html-process-technology-web-development_107046.png"
+      class="rounded-circle img-fluid mx-auto d-block shadow"
+      style="max-width: 200px;"
+      alt="Biblioteca"
+    />
+    <h2 class="fw-normal mt-3">Biblioteca</h2>
+    <p>
+      Biblioteca equipada con los mejores libros y equipos tecnológicos.
+    </p>
+    <p>
+      <a class="btn btn-secondary" href="https://fisei.uta.edu.ec/v4.0/index.php/servicios">
+        View details &raquo;
+      </a>
+    </p>
+  </div>
+  <!-- /.col-lg-4 -->
+</div>
+
+</div> <!-- cierre del row de talleres/biblioteca -->
+
+<!-- SEPARADOR -->
+<hr class="featurette-divider my-5" />
+
+<!-- CONVOCATORIA AYUDANTES DE CATEDRA -->
+<div class="row featurette align-items-center mt-5">
+  <div class="col-md-7">
+    <h2 class="featurette-heading fw-normal lh-1">
+      CONVOCATORIA AYUDANTES DE CÁTEDRA 2024-2025
+      <span class="text-body-secondary">It’ll blow your mind.</span>
+    </h2>
+    <p class="lead">
+      Esta sección desempeña un papel crucial como espacio informativo destinado a comunicar
+      oportunidades de participación y colaboración académica en el ámbito educativo.
+    </p>
+  </div>
+  <div class="col-md-5 text-center">
+    <img
+      src="../assets/IMG-JOSUE/ayudantescatedra.png"
+      class="img-fluid rounded shadow mx-auto d-block"
+      alt="Convocatoria Ayudantes de Cátedra"
+    />
+  </div>
+</div>
+
+<hr class="featurette-divider" />
+
+<!-- CLUBES DEPORTIVOS -->
+<div class="row featurette align-items-center">
+  <div class="col-md-7 order-md-2">
+    <h2 class="featurette-heading fw-normal lh-1">
+      CLUBES DEPORTIVOS
+      <span class="text-body-secondary">See for yourself.</span>
+    </h2>
+    <p class="lead">
+      La Universidad Técnica de Ambato abre las inscripciones para sus clubes deportivos,
+      espacios donde podrás entrenar, compartir, crecer y representar con orgullo a tu
+      universidad. Si te apasiona el deporte, esta es tu oportunidad. Participa en uno de
+      nuestros clubes: fútbol, natación, baloncesto, escalada deportiva, danza y recreación,
+      o paralímpico.
+    </p>
+  </div>
+  <div class="col-md-5 order-md-1 text-center">
+    <img
+      src="../assets/IMG-JOSUE/ATLETISMO.jpeg"
+      class="img-fluid rounded shadow mx-auto d-block"
+      alt="Clubes Deportivos Atletismo"
+    />
+  </div>
+</div>
+
+<hr class="featurette-divider" />
+
+<!-- VI CONGRESO DE CIENCIAS DE LA COMPUTACIÓN -->
+<div class="row featurette align-items-center">
+  <div class="col-md-7">
+    <h2 class="featurette-heading fw-normal lh-1">
+      VI CONGRESO DE CIENCIAS DE LA COMPUTACIÓN
+      <span class="text-body-secondary">Checkmate.</span>
+    </h2>
+    <p class="lead">
+      Congreso de Ciencias de la Computación es un evento académico y profesional que reúne
+      a expertos, investigadores, estudiantes y profesionales del campo de la computación
+      para compartir conocimientos, discutir avances tecnológicos y explorar nuevas
+      tendencias en la industria.
+    </p>
+  </div>
+  <div class="col-md-5 text-center">
+    <img
+      src="../assets/IMG-JOSUE/images.jpg"
+      class="img-fluid rounded shadow mx-auto d-block"
+      alt="Congreso de Ciencias de la Computación"
+    />
+  </div>
+</div>
+
+
           </div>
         </div>
         </div>
